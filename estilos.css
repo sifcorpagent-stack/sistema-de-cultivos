@@ -1,0 +1,174 @@
+/* TODO: PERSONALIZAR COLORES, FUENTES Y DISEÑO PARA GANAR EL CONCURSO */ 
+
+:root { 
+
+    --color-primario: #2e7d32; /* Verde CONALEP / Huerto */ 
+
+    --color-secundario: #f1f8e9; 
+
+    --color-acento: #fbc02d; /* Amarillo maíz */ 
+
+} 
+
+ 
+
+body { 
+
+    font-family: Arial, sans-serif; 
+
+    background-color: #f4f6f8; 
+
+    margin: 0; 
+
+    padding: 0; 
+
+} 
+
+ 
+
+header { 
+
+    background-color: var(--color-primario); 
+
+    color: white; 
+
+    text-align: center; 
+
+    padding: 20px; 
+
+} 
+
+ 
+
+.contenedor { 
+
+    max-width: 1100px; 
+
+    margin: 20px auto; 
+
+    padding: 0 15px; 
+
+} 
+
+ 
+
+.tarjeta { 
+
+    background: white; 
+
+    padding: 20px; 
+
+    border-radius: 10px; 
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+
+    margin-bottom: 20px; 
+
+} 
+
+ 
+
+.oculto { display: none; } 
+
+ 
+
+input, select, textarea, button { 
+
+    width: 100%; 
+
+    padding: 10px; 
+
+    margin: 8px 0; 
+
+    border: 1px solid #ccc; 
+
+    border-radius: 5px; 
+
+    box-sizing: border-box; 
+
+} 
+
+ 
+
+button { 
+
+    background-color: var(--color-primario); 
+
+    color: white; 
+
+    font-weight: bold; 
+
+    border: none; 
+
+    cursor: pointer; 
+
+} 
+
+ 
+
+button:hover { background-color: #1b5e20; } 
+
+ 
+
+.grid-plantas, .grid-formularios { 
+
+    display: grid; 
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+
+    gap: 15px; 
+
+    margin-top: 15px; 
+
+} 
+
+ 
+
+.card-planta, .sub-tarjeta { 
+
+    background: var(--color-secundario); 
+
+    padding: 15px; 
+
+    border-radius: 8px; 
+
+    border-left: 5px solid var(--color-primario); 
+
+} 
+
+ 
+
+table { 
+
+    width: 100%; 
+
+    border-collapse: collapse; 
+
+    margin-top: 10px; 
+
+} 
+
+ 
+
+th, td { 
+
+    padding: 10px; 
+
+    border-bottom: 1px solid #ddd; 
+
+    text-align: left; 
+
+} 
+
+ 
+
+th { background-color: var(--color-primario); color: white; } 
+
+/* Panel de integrantes del proyecto */
+.tarjeta-integrantes { border-top: 4px solid var(--color-primario); }
+.integrantes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.integrante { display: flex; align-items: center; gap: 12px; background: var(--color-secundario); padding: 14px; border-radius: 8px; min-height: 48px; }
+.integrante-numero { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; background: var(--color-primario); color: #fff; font-weight: bold; }
+
+/* Explorador SQL integrado */
+.controles-consultas{display:grid;grid-template-columns:1fr;gap:6px;max-width:620px}.controles-consultas label{font-weight:700;margin-top:8px}.estado-consulta{padding:10px 12px;background:#edf5ee;border-left:4px solid var(--color-primario);border-radius:5px}#seccionConsultasSQL table{font-size:.92rem}#seccionConsultasSQL td{overflow-wrap:anywhere}

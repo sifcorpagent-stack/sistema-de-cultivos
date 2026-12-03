@@ -1,0 +1,231 @@
+<!DOCTYPE html> 
+
+<html lang="es"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>Huerto Escolar CONALEP - Seguimiento de Maíz</title> 
+
+    <link rel="stylesheet" href="estilos.css"> 
+
+</head> 
+
+<body> 
+
+    <header> 
+
+        <!-- TODO: Cada equipo puede personalizar el título, subtítulo o agregar el logo de CONALEP --> 
+
+        <h1>🌽 Portal del Huerto Escolar CONALEP</h1> 
+
+        <p>Sistema de Monitoreo de Cultivos - Ciclo  
+
+2026</p> 
+
+    </header> 
+
+ 
+
+    <main class="contenedor">
+        <section class="tarjeta tarjeta-integrantes" aria-label="Integrantes del proyecto">
+            <h2>Equipo de desarrollo</h2>
+            <div class="integrantes-grid">
+                <div class="integrante"><span class="integrante-numero">01</span><strong>Obed Emmanuel Salas Moreno</strong></div>
+                <div class="integrante"><span class="integrante-numero">02</span><strong>Brisa Karime</strong></div>
+                <div class="integrante"><span class="integrante-numero">03</span><strong>Giovanni Alberto</strong></div>
+            </div>
+        </section>
+ 
+
+        <!-- SECCIÓN 1: ACCESO PARA EQUIPOS (303 y 503) --> 
+
+        <section id="seccionLogin" class="tarjeta"> 
+
+            <h2>Acceso para Equipos Responsables</h2> 
+
+            <form id="formLogin"> 
+
+                <input type="text" id="loginEquipo" placeholder="ID Equipo (Ej. 263031)" required> 
+
+                <input type="password" id="loginClave" placeholder="Contraseña" required> 
+
+                <button type="submit">Entrar a mis Cultivos</button> 
+
+            </form> 
+
+        </section> 
+
+ 
+
+        <!-- SECCIÓN 2: PANEL PRIVADO (Se muestra solo al iniciar sesión) --> 
+
+        <section id="seccionPanel" class="tarjeta oculto"> 
+
+            <div class="barra-usuario"> 
+
+                <h2 id="tituloEquipo">Bienvenido Equipo</h2> 
+
+                <button onclick="cerrarSesion()" class="btn-secundario">Cerrar Sesión</button> 
+
+            </div> 
+
+ 
+
+            <!-- Mis 2 plantas asignadas --> 
+
+            <h3>Mis Cultivos Asignados</h3> 
+
+            <div id="contenedorMisPlantas" class="grid-plantas"></div> 
+
+ 
+
+            <div class="grid-formularios"> 
+
+                <!-- Formulario A: Bautizar y Fecha de Siembra --> 
+
+                <form id="formBautizo" class="sub-tarjeta"> 
+
+                    <h4>1. Identidad y Siembra</h4> 
+
+                    <select id="selectCultivoBautizo" required></select> 
+
+                    <input type="text" id="nombrePlanta" placeholder="Apodo de tu plantita (Ej. Elotito)" required> 
+
+                    <label>Fecha en que se plantó:</label> 
+
+                    <input type="date" id="fechaSiembra" required> 
+
+                    <button type="submit">Guardar Nombre y Siembra</button> 
+
+                </form> 
+
+ 
+
+                <!-- Formulario B: Crecimiento --> 
+
+                <form id="formBitacora" class="sub-tarjeta"> 
+
+                    <h4>2. Bitácora de Crecimiento</h4> 
+
+                    <select id="selectCultivoBitacora" required></select> 
+
+                    <input type="date" id="fechaBitacora" required> 
+
+                    <input type="number" step="0.1" id="alturaCm" placeholder="Altura en cm (Ej. 15.5)" required> 
+
+                    <input type="number" id="numHojas" placeholder="Cantidad de hojas" required> 
+
+                    <textarea id="cambiosObs" placeholder="¿Qué cambios hubo? (Color, espiga, grosor)"></textarea> 
+
+                    <button type="submit">Registrar Medición</button> 
+
+                </form> 
+
+ 
+
+                <!-- Formulario C: Riego, Polinización y Cosecha --> 
+
+                <form id="formCuidados" class="sub-tarjeta"> 
+
+                    <h4>3. Riego, Polinización y Cosecha</h4> 
+
+                    <select id="selectCultivoCuidado" required></select> 
+
+                    <select id="tipoCuidado" required> 
+
+                        <option value="Riego">💧 Riego</option> 
+
+                        <option value="Polinización">🌾 Polinización (Maíz)</option> 
+
+                        <option value="Abono">🌱 Abono / Fertilizante</option> 
+
+                        <option value="Cosecha">🌽 Cosecha Final</option> 
+
+                    </select> 
+
+                    <input type="date" id="fechaCuidado" required> 
+
+                    <textarea id="detallesCuidado" placeholder="Observaciones del cuidado o cosecha"></textarea> 
+
+                    <button type="submit">Registrar Evento</button> 
+
+                </form> 
+
+            </div> 
+
+        </section> 
+
+ 
+
+        <!-- SECCIÓN 3: TABLERO PÚBLICO DE LAS 20 MACETAS --> 
+
+        <section class="tarjeta"> 
+
+            <h2>Estado General del Huerto (20 Cultivos)</h2> 
+
+            <div class="tabla-responsiva"> 
+
+                <table> 
+
+                    <thead> 
+
+                        <tr> 
+
+                            <th>ID Maceta</th> 
+
+                            <th>Grupo</th> 
+
+                            <th>Apodo de la Planta</th> 
+
+                            <th>Fecha Siembra</th> 
+
+                            <th>Estado Actual</th> 
+
+                            <th>Fecha Cosecha</th> 
+
+                        </tr> 
+
+                    </thead> 
+
+                    <tbody id="tablaPublica"></tbody> 
+
+                </table> 
+
+            </div> 
+
+        </section> 
+
+
+        <section class="tarjeta" id="seccionConsultasSQL">
+            <h2>Laboratorio SQL – Ejercicio 2</h2>
+            <p>Consultas ejecutadas directamente en Aiven PostgreSQL.</p>
+            <div class="controles-consultas">
+                <label for="selectorConsultaSQL">Selecciona una función o consulta:</label>
+                <select id="selectorConsultaSQL">
+                    <option value="concat">CONCAT – Maíz - Zea mays</option><option value="length">LENGTH – Caracteres de especie</option>
+                    <option value="upper">UPPER – Nombres en mayúsculas</option><option value="lower">LOWER – Especies en minúsculas</option>
+                    <option value="substring">SUBSTRING – Primeras cuatro letras</option><option value="trim">TRIM – Quitar espacios</option>
+                    <option value="timestamp">Fecha y hora actuales</option><option value="current_date">Fecha actual</option>
+                    <option value="date_add">Agregar 15 días a la siembra</option><option value="date_diff">Días entre siembra y cosecha</option>
+                    <option value="year">Año de siembra</option><option value="month">Mes de siembra</option><option value="day">Día de siembra</option>
+                    <option value="cast">CAST – ID a texto</option><option value="case">CASE – Condición de cosecha</option>
+                    <option value="if">IF – Etapa de siembra</option><option value="riego">Ver los 30 registros de riego</option><option value="resumen">Resumen de registros</option>
+                </select>
+                <button type="button" id="btnEjecutarConsulta">Ejecutar consulta</button>
+            </div>
+            <p id="estadoConsultaSQL" class="estado-consulta" aria-live="polite">Selecciona una consulta para ver sus resultados.</p>
+            <div class="tabla-responsiva"><table><thead id="encabezadoConsultaSQL"></thead><tbody id="resultadoConsultaSQL"></tbody></table></div>
+        </section>
+    </main> 
+
+ 
+
+    <script src="app.js"></script> 
+
+</body> 
+
+</html>

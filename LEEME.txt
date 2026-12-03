@@ -1,0 +1,1 @@
+Ejecuta ejercicio_2_postgresql.sql desde el SQL Editor de Aiven conectado a defaultdb. Luego despliega en Render. El panel Laboratorio SQL ejecutará las consultas desde el sitio.
